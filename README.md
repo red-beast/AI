@@ -31,6 +31,10 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 
 `GEMINI_MODEL` is optional and defaults to `gemini-3.5-flash-lite`. Generation uses Google's Interactions API. The key stays on the backend and is never sent to the browser. Prompts are sent to Google Gemini. Generated code is inserted into the selected tool for review; inspect it before running.
 
+## Agent flows
+
+Add an **Agent** node and Python **Tool** nodes to a flow. The Agent's instructions define the task. On **Run agent**, Gemini can use available Python tools in sequence and receives each tool's result before continuing. If the task needs a missing capability, it creates a Python tool, adds it to the flow, and can call it in the same run when needed to fulfill the instructions. The new code appears in the editor for review. Agent requests set `store` to `false` in the Interactions API.
+
 ## One-time frontend setup
 
 ```bash

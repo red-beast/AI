@@ -662,6 +662,52 @@ tbody tr {
   color: #fff;
 }
 
+.proposal-review {
+  margin-bottom: 20px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  padding: 16px;
+  background: #fff;
+}
+
+.proposal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.proposal-heading h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.proposal-heading p,
+.proposal-function {
+  margin: 6px 0 0;
+  color: #667085;
+  font-size: 12px;
+}
+
+.proposal-heading>div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.proposal-review pre {
+  max-height: 240px;
+  overflow: auto;
+  margin: 12px 0 0;
+  border-radius: 6px;
+  padding: 12px;
+  background: #111827;
+  color: #e5e7eb;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .modal-error {
   margin: 0;
 }
@@ -770,6 +816,109 @@ tbody tr {
   align-items: flex-end;
   justify-content: space-between;
   margin-bottom: 16px;
+}
+
+.agent-panel {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.7fr) minmax(260px, 1fr) minmax(240px, 1fr);
+  align-items: start;
+  gap: 18px;
+  margin-bottom: 16px;
+  border: 1px solid #ddd6fe;
+  border-radius: 8px;
+  padding: 14px 16px;
+  background: #fbfaff;
+}
+
+.agent-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.agent-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+  background: #5b4df5;
+  color: #fff;
+}
+
+.agent-panel-heading>div,
+.agent-tool-row>div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.agent-panel-heading strong,
+.agent-tool-row strong {
+  color: #172033;
+  font-size: 12px;
+}
+
+.agent-panel-heading small,
+.agent-tool-row small {
+  overflow: hidden;
+  color: #667085;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-panel-heading>b {
+  margin-left: auto;
+  color: #5b4df5;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.agent-instructions {
+  display: grid;
+  gap: 6px;
+  color: #344054;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.agent-instructions textarea {
+  min-height: 74px;
+  resize: vertical;
+  border: 1px solid #d0d5dd;
+  border-radius: 7px;
+  padding: 8px;
+  color: #172033;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.agent-tool-list h3 {
+  margin: 0 0 6px;
+  color: #344054;
+  font-size: 11px;
+}
+
+.agent-tool-list>p {
+  margin: 0;
+  color: #98a2b3;
+  font-size: 11px;
+}
+
+.agent-tool-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 0;
+  border-top: 1px solid #ede9fe;
+}
+
+.agent-tool-row>span {
+  color: #5b4df5;
 }
 
 .editor-heading h1 {

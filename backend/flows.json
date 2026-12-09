@@ -328,5 +328,91 @@
     "runs": 0,
     "success": 0,
     "tone": "violet"
+  },
+  {
+    "id": "06899551-c0e9-42f5-abe4-5fb8b0b68b6f",
+    "name": "umm new",
+    "model": "Local deterministic",
+    "steps": [
+      {
+        "id": "55446cb3-4237-4b79-8041-25878edbea45",
+        "type": "Agent",
+        "title": "Tool-routing agent",
+        "prompt": "Choose the best available tool for each request. If none fits, propose a new tool for review .",
+        "functionName": "",
+        "language": "",
+        "description": "",
+        "code": ""
+      },
+      {
+        "id": "648cac8d-9907-4203-890b-9ba1972fb926",
+        "type": "Tool",
+        "title": "My custom tool",
+        "prompt": "",
+        "functionName": "calculate",
+        "language": "Python",
+        "description": "Performs addition or multiplication on two numbers based on the specified operation.",
+        "code": "def calculate(a, b, operation):\n    if operation == 'add':\n        return a + b\n    elif operation == 'multiply':\n        return a * b\n    else:\n        raise ValueError(\"Operation must be 'add' or 'multiply'\")"
+      },
+      {
+        "id": "10624465-c096-4478-9087-0722cce143ab",
+        "type": "Tool",
+        "title": "Check Palindrome Number",
+        "functionName": "is_palindrome",
+        "language": "Python",
+        "description": "Check if a number is a palindrome",
+        "code": "def is_palindrome(n: int) -> bool:\n    s = str(n)\n    return s == s[::-1]"
+      }
+    ],
+    "runs": 4,
+    "success": 100,
+    "tone": "violet"
+  },
+  {
+    "id": "fccb9d9f-ed6f-43ca-bf97-ac0bb3d5330a",
+    "name": "10 dec 1:04",
+    "model": "Local deterministic",
+    "steps": [
+      {
+        "id": "17542ca3-ea5f-4ddb-ab85-3762acaca52b",
+        "type": "Tool",
+        "title": "calculator",
+        "functionName": "calculate",
+        "language": "Python",
+        "description": "Evaluates a mathematical expression given as a string and returns the result.",
+        "code": "def calculate(expression):\n    import ast\n    import operator\n    \n    operators = {\n        ast.Add: operator.add,\n        ast.Sub: operator.sub,\n        ast.Mult: operator.mul,\n        ast.Div: operator.truediv,\n        ast.FloorDiv: operator.floordiv,\n        ast.Mod: operator.mod,\n        ast.Pow: operator.pow,\n        ast.USub: operator.neg\n    }\n    \n    def eval_node(node):\n        if isinstance(node, ast.Constant):\n            return node.value\n        elif isinstance(node, ast.BinOp):\n            return operators[type(node.op)](eval_node(node.left), eval_node(node.right))\n        elif isinstance(node, ast.UnaryOp):\n            return operators[type(node.op)](eval_node(node.operand))\n        else:\n            raise TypeError(f\"Unsupported node type: {type(node)}\")\n            \n    try:\n        node = ast.parse(expression, mode='eval')\n        return eval_node(node.body)\n    except Exception as e:\n        return {\"error\": str(e)}"
+      },
+      {
+        "id": "c4b22eaf-ccb2-49f2-9656-8d29df375e27",
+        "type": "Agent",
+        "title": "Tool-routing agent",
+        "prompt": "Choose the best available tool for each request. If none fits, use your brain and give the output , but create a new tool if that operation is not done by an existing tool and give me for the review, if i like it i will add it\n",
+        "functionName": "",
+        "language": "",
+        "description": "",
+        "code": ""
+      },
+      {
+        "id": "cde0d856-44c4-456f-9d54-5b03281e3db6",
+        "type": "Tool",
+        "title": "Check Palindrome",
+        "functionName": "check_palindrome",
+        "language": "Python",
+        "description": "Checks if a given string or number is a palindrome.",
+        "code": "def check_palindrome(text: str) -> bool:\n    \"\"\"Checks if a given string or number representation is a palindrome.\"\"\"\n    clean_text = str(text)\n    return clean_text == clean_text[::-1]"
+      },
+      {
+        "id": "a8c92240-ccb9-42f3-b313-2166eb614398",
+        "type": "Tool",
+        "title": "Calculate Factorial Product",
+        "functionName": "calculate_factorial_product",
+        "language": "Python",
+        "description": "Calculates n factorial multiplied by m",
+        "code": "def calculate_factorial_product(n: int, m: int) -> int:\n    \"\"\"Calculates n! multiplied by m.\"\"\"\n    import math\n    return math.factorial(n) * m"
+      }
+    ],
+    "runs": 22,
+    "success": 100,
+    "tone": "violet"
   }
 ]
