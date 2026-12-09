@@ -1,4 +1,6 @@
+import ast
 import json
+import operator
 import os
 from pathlib import Path
 from time import time
@@ -38,7 +40,7 @@ def read_json(path: Path, default):
                     changed = True
                 elif "steps" in flow and isinstance(flow["steps"], list):
                     for step in flow["steps"]:
-                        if isinstance(step, dict) and step.get("type") != "Tool":
+                        if isinstance(step, dict) and step.get("type") not in {"Tool", "Agent"}:
                             step["type"] = "Tool"
                             step.setdefault("title", "My custom tool")
                             step.setdefault("functionName", "my_function")
@@ -65,6 +67,159 @@ def parse_tool_input_value(value: str):
             return int(value.strip(), 10)
         except ValueError:
             return value
+
+
+def annotation_schema(annotation):
+    if isinstance(annotation, ast.Name):
+        return {
+            "str": {"type": "string"},
+            "int": {"type": "integer"},
+            "float": {"type": "number"},
+            "bool": {"type": "boolean"},
+            "dict": {"type": "object"},
+            "list": {"type": "array", "items": {"type": "string"}},
+            "tuple": {"type": "array", "items": {"type": "string"}},
+        }.get(annotation.id, {"type": "string"})
+    if isinstance(annotation, ast.Subscript) and isinstance(annotation.value, ast.Name):
+        if annotation.value.id in {"list", "List", "tuple", "Tuple"}:
+            return {"type": "array", "items": annotation_schema(annotation.slice)}
+        if annotation.value.id in {"dict", "Dict"}:
+            return {"type": "object"}
+    return {"type": "string"}
+
+
+def python_tool_declarations(steps):
+    declarations = []
+    step_by_tool_name = {}
+    for index, step in enumerate(steps, start=1):
+        if step.get("type") != "Tool" or step.get("language", "Python") != "Python":
+            continue
+        function_name = step.get("functionName", "")
+        if not function_name.isidentifier():
+            continue
+        try:
+            tree = ast.parse(step.get("code", ""))
+        except SyntaxError:
+            continue
+        function = next(
+            (node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == function_name),
+            None,
+        )
+        if function is None:
+            continue
+
+        parameters = {}
+        required = []
+        args = function.args.args
+        default_start = len(args) - len(function.args.defaults)
+        argument_names = {argument.arg for argument in args}
+        enum_values = {}
+        numeric_arguments = set()
+        description = (step.get("description") or step.get("title") or function_name).lower()
+        describes_numbers = "number" in description or "numeric" in description
+        for node in ast.walk(function):
+            if isinstance(node, ast.BinOp) and describes_numbers:
+                for operand in (node.left, node.right):
+                    if isinstance(operand, ast.Name) and operand.id in argument_names:
+                        numeric_arguments.add(operand.id)
+            if not isinstance(node, ast.Compare):
+                continue
+            left = node.left
+            for operator, right in zip(node.ops, node.comparators):
+                if isinstance(operator, (ast.Eq, ast.In)) and isinstance(left, ast.Name):
+                    values = [right.value] if isinstance(right, ast.Constant) and isinstance(right.value, str) else []
+                    if isinstance(right, (ast.Tuple, ast.List, ast.Set)):
+                        values = [item.value for item in right.elts if isinstance(item, ast.Constant) and isinstance(item.value, str)]
+                    if values:
+                        enum_values.setdefault(left.id, []).extend(values)
+                left = right
+        for arg_index, argument in enumerate(args):
+            if argument.arg in {"self", "cls"}:
+                continue
+            schema = annotation_schema(argument.annotation) if argument.annotation else {"type": "string"}
+            if argument.arg in numeric_arguments:
+                schema = {"type": "number"}
+            if argument.arg in enum_values:
+                schema["enum"] = list(dict.fromkeys(enum_values[argument.arg]))
+            parameters[argument.arg] = schema
+            if arg_index < default_start:
+                required.append(argument.arg)
+
+        tool_name = function_name
+        if tool_name == "create_new_tool" or tool_name in step_by_tool_name:
+            tool_name = f"{function_name}_{index}"
+        declarations.append({
+            "type": "function",
+            "name": tool_name,
+            "description": (step.get("description") or step.get("title") or function_name)[:500],
+            "parameters": {"type": "object", "properties": parameters, "required": required},
+        })
+        step_by_tool_name[tool_name] = step
+    return declarations, step_by_tool_name
+
+
+def safe_tool_import(name, globals=None, locals=None, fromlist=(), level=0):
+    safe_modules = {"ast": ast, "operator": operator}
+    if level != 0 or name not in safe_modules:
+        raise ImportError(f"Import of '{name}' is not allowed in tool sandbox")
+    return safe_modules[name]
+
+
+def tool_builtins():
+    return {
+        "len": len, "range": range, "sum": sum, "str": str, "int": int,
+        "float": float, "bool": bool, "dict": dict, "list": list,
+        "tuple": tuple, "isinstance": isinstance, "ValueError": ValueError,
+        "type": type, "TypeError": TypeError, "Exception": Exception,
+        "enumerate": enumerate, "zip": zip, "abs": abs, "round": round,
+        "min": min, "max": max, "__import__": safe_tool_import,
+    }
+
+
+def execute_python_tool(step, arguments):
+    namespace = {"__builtins__": tool_builtins()}
+    exec(step.get("code", ""), namespace)
+    function = namespace.get(step.get("functionName", ""))
+    if not callable(function):
+        raise ValueError(f"Tool function {step.get('functionName', '')} was not defined")
+    return function(**arguments)
+
+
+def interaction_output_text(interaction):
+    output_text = interaction.get("output_text")
+    if isinstance(output_text, str) and output_text:
+        return output_text
+    return "".join(
+        part["text"]
+        for step in interaction.get("steps", [])
+        if step.get("type") == "model_output"
+        for part in step.get("content", [])
+        if part.get("type") == "text" and part.get("text")
+    )
+
+
+def build_tool_proposal(arguments):
+    if not isinstance(arguments, dict):
+        raise HTTPException(status_code=502, detail="Gemini returned an invalid new-tool proposal")
+    function_name = str(arguments.get("functionName", "")).strip()
+    code = str(arguments.get("code", "")).strip()
+    if not function_name.isidentifier() or not code:
+        raise HTTPException(status_code=502, detail="Gemini returned an invalid new-tool proposal")
+    try:
+        tree = ast.parse(code)
+    except SyntaxError as error:
+        raise HTTPException(status_code=502, detail="Gemini proposed invalid Python code") from error
+    if not any(isinstance(node, ast.FunctionDef) and node.name == function_name for node in tree.body):
+        raise HTTPException(status_code=502, detail="Proposed code does not define its function name")
+    return {
+        "id": str(uuid4()),
+        "type": "Tool",
+        "title": str(arguments.get("title") or function_name).strip(),
+        "functionName": function_name,
+        "language": "Python",
+        "description": str(arguments.get("description", "")).strip(),
+        "code": code,
+    }
 
 
 class FlowCreate(BaseModel):
@@ -211,6 +366,198 @@ def generate_tool(payload: ToolGenerationRequest):
     return tool
 
 
+@app.post("/api/flows/{flow_id}/agent-runs", status_code=201)
+def run_agent(flow_id: str, payload: RunCreate):
+    flows = read_json(FLOW_FILE, [])
+    flow = next((item for item in flows if item["id"] == flow_id), None)
+    if flow is None:
+        raise HTTPException(status_code=404, detail="Flow not found")
+
+    steps = flow.get("steps", [])
+    agent = next((step for step in steps if step.get("type") == "Agent"), None)
+    if agent is None:
+        raise HTTPException(status_code=400, detail="This flow does not have an Agent step")
+
+    api_key = os.getenv("GEMINI_API_KEY") or os.getenv("OPENAI_API_KEY")
+    if not api_key:
+        raise HTTPException(status_code=503, detail="AI routing is not configured. Set GEMINI_API_KEY in the project-root .env file.")
+
+    tool_declarations, tool_steps = python_tool_declarations(steps)
+    tool_declarations.append({
+        "type": "function",
+        "name": "create_new_tool",
+        "description": "Propose a Python tool for user review when agent instructions ask you to propose or try creating one for a request no existing tool handles, even if you can answer from general knowledge. The proposal is not saved to the flow or executed until the user approves it.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "functionName": {"type": "string", "description": "Valid Python function name"},
+                "title": {"type": "string", "description": "Short display name"},
+                "description": {"type": "string", "description": "What the new tool does"},
+                "code": {"type": "string", "description": "Complete Python code defining the named function"},
+            },
+            "required": ["functionName", "title", "description", "code"],
+        },
+    })
+
+    request_body = {
+        "model": os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
+        "store": False,
+        "system_instruction": (
+            "You are an instruction-following agent. The instructions below define your task and take priority over generic tool-routing preferences. "
+            "Follow them for the user's request. Choose tools only when their descriptions match the requested task; treat unrelated tools as unavailable. "
+            "Use the available functions when needed, and you may call multiple tools in sequence. "
+            "If the agent instructions ask you to propose or try creating a tool when no available tool matches, call create_new_tool before answering, even if you can answer from general knowledge. "
+            "Otherwise, call create_new_tool only when the task requires a capability no available tool provides. Tool proposals are for user review: they are not added to the flow or executed unless the user approves them. Never claim an action or tool execution that did not happen.\n\n"
+            "Agent instructions:\n"
+            + (agent.get("prompt") or "Complete the user's request accurately.").strip()
+        ),
+        "input": payload.input,
+        "tools": tool_declarations,
+    }
+    def send_interaction(body):
+        request = Request(
+            "https://generativelanguage.googleapis.com/v1beta/interactions",
+            data=json.dumps(body).encode("utf-8"),
+            headers={
+                "x-goog-api-key": api_key,
+                "Content-Type": "application/json",
+                "Api-Revision": "2026-05-20",
+            },
+            method="POST",
+        )
+        try:
+            with urlopen(request, timeout=60) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except HTTPError as error:
+            try:
+                provider_error = json.loads(error.read().decode("utf-8")).get("error", {}).get("message")
+            except (json.JSONDecodeError, AttributeError):
+                provider_error = None
+            raise HTTPException(status_code=502, detail=provider_error or "Gemini rejected the agent request") from error
+        except (URLError, TimeoutError) as error:
+            raise HTTPException(status_code=502, detail="Could not reach Gemini") from error
+        except json.JSONDecodeError as error:
+            raise HTTPException(status_code=502, detail="Gemini returned an invalid response") from error
+
+    interaction = send_interaction(request_body)
+    history = [{"type": "user_input", "content": [{"type": "text", "text": payload.input}]}]
+    tool_results = []
+    recovery_used = False
+    proposal = None
+    final_text = ""
+    max_tool_calls = 5
+    tool_calls_made = 0
+
+    while True:
+        model_steps = interaction.get("steps", [])
+        history.extend(model_steps)
+        function_call = next((step for step in model_steps if step.get("type") == "function_call"), None)
+        if function_call is None:
+            final_text = interaction_output_text(interaction)
+            break
+
+        tool_name = function_call.get("name", "")
+        arguments = function_call.get("arguments") or {}
+        if tool_calls_made >= max_tool_calls:
+            final_text = f"Stopped after reaching the limit of {max_tool_calls} tool calls."
+            break
+        tool_calls_made += 1
+
+        if tool_name == "create_new_tool":
+            proposal = build_tool_proposal(arguments)
+            if not function_call.get("id"):
+                raise HTTPException(status_code=502, detail="Gemini returned a tool-creation call without an ID")
+            request_body["tools"] = [tool for tool in tool_declarations if tool["name"] != "create_new_tool"]
+            history.append({
+                "type": "function_result",
+                "name": "create_new_tool",
+                "call_id": function_call["id"],
+                "result": [{
+                    "type": "text",
+                    "text": (
+                        f"Tool {proposal['title']} has been proposed for user review. It has not been added to the flow or executed. "
+                        "Continue answering the user's original request using only existing tools when appropriate. Do not propose another tool in this run."
+                    ),
+                }],
+            })
+            interaction = send_interaction({**request_body, "input": history})
+            continue
+
+        selected_tool = tool_steps.get(tool_name)
+        if selected_tool is None:
+            raise HTTPException(status_code=502, detail="Gemini selected an unknown tool")
+
+        try:
+            if not isinstance(arguments, dict):
+                raise ValueError("Tool arguments must be an object")
+            result = execute_python_tool(selected_tool, arguments)
+            safe_result = json.loads(json.dumps(result, default=str))
+            tool_results.append({"function": selected_tool["functionName"], "title": selected_tool["title"], "value": safe_result})
+            function_result = {
+                "type": "function_result",
+                "name": tool_name,
+                "call_id": function_call.get("id", ""),
+                "result": [{"type": "text", "text": json.dumps(safe_result)}],
+            }
+        except Exception as error:
+            if recovery_used or not function_call.get("id"):
+                raise HTTPException(status_code=400, detail=f"Python tool error after one agent retry: {error}") from error
+            recovery_used = True
+            function_result = {
+                "type": "function_result",
+                "name": tool_name,
+                "call_id": function_call["id"],
+                "result": [{
+                    "type": "text",
+                    "text": json.dumps({
+                        "error": str(error),
+                        "instruction": "Correct the arguments or choose another available tool. You may only make one recovery call.",
+                    }),
+                }],
+            }
+
+        history.append(function_result)
+        interaction = send_interaction({**request_body, "input": history})
+
+    if proposal:
+        output = {
+            "output": final_text or f"Proposed {proposal['title']} for review. The tool has not been added to the flow.",
+            "toolProposal": proposal,
+        }
+    elif tool_results:
+        output = {
+            "output": final_text or tool_results[-1]["value"],
+            "toolUsed": ", ".join(dict.fromkeys(item["title"] for item in tool_results)),
+        }
+    else:
+        output = {"output": final_text}
+
+    run = {
+        "id": str(uuid4()),
+        "flowId": flow_id,
+        "flowName": flow["name"],
+        "status": "Succeeded",
+        "input": payload.input,
+        "output": output,
+        "durationMs": 1,
+        "duration": "0.0s",
+        "cost": "Usage varies",
+        "time": "Just now",
+        "createdAt": int(time()),
+        "steps": [
+            {"title": f"Tool: {item['title']}", "type": "Tool", "output": item["value"]}
+            for item in tool_results
+        ] + [{"title": "Agent", "type": "Agent", "output": output}],
+    }
+    runs = read_json(RUN_FILE, [])
+    runs.append(run)
+    write_json(RUN_FILE, runs)
+    flow["runs"] = int(flow.get("runs", 0)) + 1
+    flow["success"] = 100
+    write_json(FLOW_FILE, flows)
+    return run
+
+
 @app.post("/api/flows", status_code=201)
 def create_flow(payload: FlowCreate):
     name = payload.name.strip()
@@ -294,7 +641,7 @@ def run_flow(flow_id: str, payload: RunCreate):
                 test_payload = parse_tool_input_value(payload.input)
 
             if language == "Python":
-                namespace = {"__builtins__": {"len": len, "range": range, "sum": sum, "str": str, "int": int, "float": float, "bool": bool, "dict": dict, "list": list, "tuple": tuple, "isinstance": isinstance, "ValueError": ValueError, "enumerate": enumerate, "zip": zip, "abs": abs, "round": round, "min": min, "max": max}}
+                namespace = {"__builtins__": tool_builtins()}
                 try:
                     exec(code, namespace)
                     function = namespace.get(function_name)
@@ -312,7 +659,7 @@ def run_flow(flow_id: str, payload: RunCreate):
             else:
                 raise HTTPException(status_code=400, detail="JavaScript tools are not enabled in the local backend")
 
-            output = {"value": result, "function": function_name, "language": language, "code": code}
+            output = {"output": result, "function": function_name, "language": language, "code": code}
         else:
             instruction = step.get("prompt", "")
             output = f"{instruction}: {current}" if instruction else current
