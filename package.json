@@ -1,0 +1,10 @@
+{
+  "name": "local-agent-dashboard",
+  "private": true,
+  "scripts": {
+    "frontend": "npm --prefix frontend run dev -- --host 127.0.0.1",
+    "backend": "backend/.venv/bin/uvicorn backend.main:app --reload --port 8000",
+    "dev": "npm run backend & npm run frontend",
+    "build": "npm --prefix frontend run build"
+  }
+}
