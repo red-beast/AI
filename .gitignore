@@ -9,5 +9,3 @@
 **/node_modules/
 **/dist/
 .DS_Store
-backend/flows.json
-backend/runs.json

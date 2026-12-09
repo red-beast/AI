@@ -1,0 +1,332 @@
+[
+  {
+    "name": "Calculator flow",
+    "runs": 14,
+    "success": 100,
+    "tone": "violet",
+    "id": "28fc1264-f4e8-4c2a-ba7c-57fb65717392",
+    "steps": [
+      {
+        "id": "calc",
+        "type": "Tool",
+        "title": "Calculator",
+        "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]",
+        "functionName": "is_palindrome_number",
+        "description": "Determines whether an integer is a palindrome (reads the same backward as forward)."
+      }
+    ],
+    "model": "Local deterministic"
+  },
+  {
+    "name": "Browser created flow",
+    "runs": 0,
+    "success": 0,
+    "tone": "violet",
+    "id": "861bfb99-e282-490c-9e72-473a8eb200cb",
+    "model": "Local deterministic",
+    "steps": [
+      {
+        "id": "5eaf14cc-2e45-49f7-b713-5d163b6b2729",
+        "type": "Tool",
+        "title": "Prompt",
+        "prompt": "Process the input",
+        "functionName": "my_function",
+        "language": "Python",
+        "description": "Describe what this tool does",
+        "code": "def my_function(name):\n    return f\"Hello, {name}!\""
+      }
+    ]
+  },
+  {
+    "name": "kk",
+    "runs": 0,
+    "success": 0,
+    "tone": "violet",
+    "id": "40845ad6-8d2b-488e-a158-025939aeaf67",
+    "model": "Local deterministic",
+    "steps": [
+      {
+        "id": "fe9442fa-af80-43f1-8a3e-22d1f7ff6ecb",
+        "type": "Tool",
+        "title": "Prompt",
+        "prompt": "Process the input",
+        "functionName": "my_function",
+        "language": "Python",
+        "description": "Describe what this tool does",
+        "code": "def my_function(name):\n    return f\"Hello, {name}!\""
+      }
+    ]
+  },
+  {
+    "id": "ac129c36-b356-49b1-81cf-9d5ee2c94b31",
+    "name": "Verification Flow",
+    "steps": [
+      {
+        "id": "b262f66e-add4-4186-8af4-e483a7d47ee0",
+        "type": "Tool",
+        "title": "Prompt",
+        "prompt": "Process the input",
+        "functionName": "my_function",
+        "language": "Python",
+        "description": "Describe what this tool does",
+        "code": "def my_function(name):\n    return f\"Hello, {name}!\""
+      }
+    ],
+    "runs": 0,
+    "success": 0,
+    "tone": "violet",
+    "model": "Local deterministic"
+  },
+  {
+    "id": "aa5204eb-53a7-4bf3-81ac-960e461e6a2e",
+    "name": "test 1",
+    "steps": [
+      {
+        "id": "3824ae72-bff7-429f-ba65-086a3a6fa17f",
+        "type": "Tool",
+        "title": "Prompt",
+        "prompt": "Process the input",
+        "functionName": "my_function",
+        "language": "Python",
+        "description": "Describe what this tool does",
+        "code": "def my_function(name):\n    return f\"Hello, {name}!\""
+      }
+    ],
+    "runs": 0,
+    "success": 0,
+    "tone": "violet",
+    "model": "Local deterministic"
+  },
+  {
+    "id": "9b1c0ab5-52a9-4fba-ab87-f51ab4b8309b",
+    "name": "test 2",
+    "model": "Mock GPT",
+    "steps": [
+      {
+        "id": "6b70dc5e-b95b-405b-b4d5-55392d0c6fbd",
+        "type": "Tool",
+        "title": "Prompt",
+        "prompt": "Process the input",
+        "functionName": "my_function",
+        "language": "Python",
+        "description": "Describe what this tool does",
+        "code": "def my_function(name):\n    return f\"Hello, {name}!\""
+      }
+    ],
+    "runs": 1,
+    "success": 100,
+    "tone": "violet"
+  },
+  {
+    "id": "2fa600f3-2861-4773-bc32-d747e2de389d",
+    "name": "test 3",
+    "model": "Local deterministic",
+    "steps": [
+      {
+        "id": "3974c56f-709c-4688-b1f4-b2ec9536e4c2",
+        "type": "Tool",
+        "title": "Prompt",
+        "prompt": "Process the input",
+        "functionName": "my_function",
+        "language": "Python",
+        "description": "Describe what this tool does",
+        "code": "def my_function(name):\n    return f\"Hello, {name}!\""
+      }
+    ],
+    "runs": 0,
+    "success": 0,
+    "tone": "violet"
+  },
+  {
+    "id": "14fc6474-3c1e-402a-9dde-a5d6662dfa53",
+    "name": "Custom Greeting Tool",
+    "model": "Local deterministic",
+    "steps": [
+      {
+        "id": "greet",
+        "type": "Tool",
+        "title": "Greeter",
+        "functionName": "greet",
+        "language": "Python",
+        "description": "Greets a person",
+        "code": "def greet(name):\n    return {\"message\": f\"Hello, {name}!\"}"
+      }
+    ],
+    "runs": 7,
+    "success": 100,
+    "tone": "violet"
+  },
+  {
+    "id": "92202ed6-3407-4a05-b609-ebe59024d89f",
+    "name": "test 4",
+    "model": "Local deterministic",
+    "steps": [
+      {
+        "id": "3f9f1239-9c1f-4780-a272-75fe50c2d0ce",
+        "type": "Tool",
+        "title": "Calculator",
+        "prompt": "",
+        "functionName": "my_function",
+        "language": "Python",
+        "description": "its. a calculator",
+        "code": "def my_function(name):\n    retrn f\"Hello, {name}!\""
+      }
+    ],
+    "runs": 1,
+    "success": 100,
+    "tone": "violet"
+  },
+  {
+    "id": "9fe4e613-ea09-4c30-b1f4-b8be52b6ec06",
+    "name": "test 5",
+    "model": "Local deterministic",
+    "steps": [
+      {
+        "id": "e2816ea2-b0a1-4d7e-b81d-f8349035b607",
+        "type": "Tool",
+        "title": "Prompt",
+        "prompt": "Process the input",
+        "functionName": "my_function",
+        "language": "Python",
+        "description": "Describe what this tool does",
+        "code": "def my_function(name):\n    return f\"Hello, {name}!\""
+      }
+    ],
+    "runs": 0,
+    "success": 0,
+    "tone": "violet"
+  },
+  {
+    "id": "5256335f-98e1-4a09-8bf9-2ceb5e19a0f2",
+    "name": "test 6",
+    "model": "Local deterministic",
+    "steps": [
+      {
+        "id": "20e1a5bc-971e-4ea4-bf73-33030743093f",
+        "type": "Tool",
+        "title": "My custom tool",
+        "functionName": "my_function",
+        "language": "Python",
+        "description": "Describe what this tool does",
+        "code": "def my_function(name):\n    return f\"Hello, {name}!\""
+      }
+    ],
+    "runs": 0,
+    "success": 0,
+    "tone": "violet"
+  },
+  {
+    "id": "4ccd4274-ff9f-4d9d-bdcd-17fd0448f07f",
+    "name": "test 7 new",
+    "model": "Local deterministic",
+    "steps": [
+      {
+        "id": "32141c41-d944-4aed-b945-43b74230a31d",
+        "type": "Tool",
+        "title": "My custom tool",
+        "functionName": "my_function",
+        "language": "Python",
+        "description": "Describe what this tool does",
+        "code": "def my_function(name):\n    return f\"Hello, {name}!\"\n\n\nlololololol"
+      }
+    ],
+    "runs": 0,
+    "success": 0,
+    "tone": "violet"
+  },
+  {
+    "id": "365a6f8b-6b08-425a-8a8b-dda26fe39dad",
+    "name": "test 12:04",
+    "model": "Local deterministic",
+    "steps": [
+      {
+        "id": "e39def47-d01a-4c10-936a-dff32769d492",
+        "type": "Tool",
+        "title": "My custom tool",
+        "functionName": "my_function",
+        "language": "Python",
+        "description": "Describe what this tool does",
+        "code": "def my_function(name):\n    return f\"Hello, {name}!\""
+      }
+    ],
+    "runs": 0,
+    "success": 0,
+    "tone": "violet"
+  },
+  {
+    "id": "eea92808-a5fd-4212-91bc-219b55fb27a4",
+    "name": "test1shivi",
+    "model": "Local deterministic",
+    "steps": [
+      {
+        "id": "c34e70b4-be17-4f78-a0c2-c4cf83c584b8",
+        "type": "Tool",
+        "title": "first tool",
+        "functionName": "my_function",
+        "language": "Python",
+        "description": "add two numbers",
+        "code": "def my_function(name):\n    return f\"Hello, {name}!\""
+      }
+    ],
+    "runs": 1,
+    "success": 100,
+    "tone": "violet"
+  },
+  {
+    "id": "380a26c9-1aca-4ec3-9c4e-8a7c22810ef6",
+    "name": "complete test 1",
+    "model": "Local deterministic",
+    "steps": [
+      {
+        "id": "59271250-c1af-411d-a25b-29675e32e270",
+        "type": "Tool",
+        "title": "actual ai",
+        "functionName": "can_order_alcohol",
+        "language": "Python",
+        "description": "Determines if a user can order alcohol based on their age (18 or older).",
+        "code": "def can_order_alcohol(age):\n    if not isinstance(age, (int, float)):\n        raise ValueError(\"Age must be a number\")\n    if age < 0:\n        raise ValueError(\"Age cannot be negative\")\n    can_order = age >= 18\n    message = \"You are allowed to order alcohol.\" if can_order else \"You are not old enough to order alcohol.\"\n    return {\"can_order\": can_order, \"message\": message}"
+      }
+    ],
+    "runs": 3,
+    "success": 100,
+    "tone": "violet"
+  },
+  {
+    "id": "b2f81b6d-9311-4e78-a32d-7c8904ece8fc",
+    "name": "complete test 2",
+    "model": "Local deterministic",
+    "steps": [
+      {
+        "id": "6b03cef1-6444-434f-8ba6-ab607539ca92",
+        "type": "Tool",
+        "title": "unique",
+        "functionName": "analyze_string",
+        "language": "Python",
+        "description": "Analyzes the input string to count vowels, consonants, numbers, and special characters.",
+        "code": "def analyze_string(text):\n    vowels = \"aeiouAEIOU\"\n    vowel_count = sum(1 for char in text if char in vowels)\n    consonant_count = sum(1 for char in text if char.isalpha() and char not in vowels)\n    number_count = sum(1 for char in text if char.isdigit())\n    special_count = sum(1 for char in text if not char.isalnum() and not char.isspace())\n    whitespace_count = sum(1 for char in text if char.isspace())\n    return {\n        \"vowels\": vowel_count,\n        \"consonants\": consonant_count,\n        \"numbers\": number_count,\n        \"special_characters\": special_count,\n        \"whitespace\": whitespace_count,\n        \"total_length\": len(text)\n    }"
+      }
+    ],
+    "runs": 3,
+    "success": 100,
+    "tone": "violet"
+  },
+  {
+    "id": "3634219b-dd05-40e5-96b2-356fffa93173",
+    "name": "shivani1",
+    "model": "Local deterministic",
+    "steps": [
+      {
+        "id": "4bb7827e-9558-44e9-bf3d-8022a426e44e",
+        "type": "Tool",
+        "title": "My custom tool",
+        "functionName": "my_function",
+        "language": "Python",
+        "description": "Describe what this tool does",
+        "code": "def my_function(name):\n    return f\"Hello, {name}!\""
+      }
+    ],
+    "runs": 0,
+    "success": 0,
+    "tone": "violet"
+  }
+]

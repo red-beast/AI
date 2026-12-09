@@ -1,0 +1,956 @@
+[
+  {
+    "id": "ebfe3439-279e-4c99-a47e-03aea294752e",
+    "flowId": "28fc1264-f4e8-4c2a-ba7c-57fb65717392",
+    "flowName": "Migrated flow",
+    "status": "Succeeded",
+    "input": "Hello from test",
+    "output": "Respond: Hello from test",
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796578473,
+    "steps": [
+      {
+        "title": "Greeting",
+        "type": "Prompt",
+        "output": "Respond: Hello from test"
+      },
+      {
+        "title": "Final",
+        "type": "Output",
+        "output": "Respond: Hello from test"
+      }
+    ]
+  },
+  {
+    "id": "f81c0f6d-8b57-4682-ad2c-b7b3f85030c4",
+    "flowId": "28fc1264-f4e8-4c2a-ba7c-57fb65717392",
+    "flowName": "Migrated flow",
+    "status": "Succeeded",
+    "input": "Hello, can you help me?",
+    "output": "Respond: Hello, can you help me?",
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796578516,
+    "steps": [
+      {
+        "title": "Greeting",
+        "type": "Prompt",
+        "output": "Respond: Hello, can you help me?"
+      },
+      {
+        "title": "Final",
+        "type": "Output",
+        "output": "Respond: Hello, can you help me?"
+      }
+    ]
+  },
+  {
+    "id": "69d1f9e4-e2b4-4145-a5cb-b8fd5d16addb",
+    "flowId": "28fc1264-f4e8-4c2a-ba7c-57fb65717392",
+    "flowName": "Model test",
+    "status": "Succeeded",
+    "input": "hello",
+    "output": "Processed: hello",
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796578885,
+    "steps": [
+      {
+        "title": "Prompt",
+        "type": "Prompt",
+        "output": "Processed: hello"
+      }
+    ]
+  },
+  {
+    "id": "0dc2add0-4234-4f1b-82f6-f5eabd2e3bdb",
+    "flowId": "9b1c0ab5-52a9-4fba-ab87-f51ab4b8309b",
+    "flowName": "test 2",
+    "status": "Succeeded",
+    "input": "Hello, can you help me?",
+    "output": "Process the input: Hello, can you help me?",
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796578975,
+    "steps": [
+      {
+        "title": "Prompt",
+        "type": "Prompt",
+        "output": "Process the input: Hello, can you help me?"
+      }
+    ]
+  },
+  {
+    "id": "112b1dd5-a119-4fd7-b8fc-cfa65a0d184f",
+    "flowId": "28fc1264-f4e8-4c2a-ba7c-57fb65717392",
+    "flowName": "Calculator flow",
+    "status": "Succeeded",
+    "input": "Calculator test",
+    "output": {
+      "value": 36,
+      "operation": "*",
+      "code": "def calculator(a, b, operation):\n    return a + b"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796579426,
+    "steps": [
+      {
+        "title": "Calculator",
+        "type": "Tool",
+        "output": {
+          "value": 36,
+          "operation": "*",
+          "code": "def calculator(a, b, operation):\n    return a + b"
+        }
+      }
+    ]
+  },
+  {
+    "id": "211197d1-00ff-4f4c-86c5-92495bc88d54",
+    "flowId": "28fc1264-f4e8-4c2a-ba7c-57fb65717392",
+    "flowName": "Calculator flow",
+    "status": "Succeeded",
+    "input": "Calculator test",
+    "output": {
+      "value": 15,
+      "operation": "+",
+      "code": "def calculator(a, b, operation):\n    return a + b"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796579444,
+    "steps": [
+      {
+        "title": "Calculator",
+        "type": "Tool",
+        "output": {
+          "value": 15,
+          "operation": "+",
+          "code": "def calculator(a, b, operation):\n    return a + b"
+        }
+      }
+    ]
+  },
+  {
+    "id": "6985d9da-5528-464e-bfcf-689e493cb207",
+    "flowId": "14fc6474-3c1e-402a-9dde-a5d6662dfa53",
+    "flowName": "Custom Greeting Tool",
+    "status": "Succeeded",
+    "input": "{\"name\":\"Ada\"}",
+    "output": {
+      "value": {
+        "message": "Hello, Ada!"
+      },
+      "function": "greet",
+      "language": "Python",
+      "code": "def greet(name):\n    return {\"message\": f\"Hello, {name}!\"}"
+    },
+    "durationMs": 121,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796580022,
+    "steps": [
+      {
+        "title": "Greeter",
+        "type": "Tool",
+        "output": {
+          "value": {
+            "message": "Hello, Ada!"
+          },
+          "function": "greet",
+          "language": "Python",
+          "code": "def greet(name):\n    return {\"message\": f\"Hello, {name}!\"}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "32e18e0a-d35f-4123-a897-d7ba85862fcf",
+    "flowId": "14fc6474-3c1e-402a-9dde-a5d6662dfa53",
+    "flowName": "Custom Greeting Tool",
+    "status": "Succeeded",
+    "input": "{\n  \"name\": \"Ada\"\n}",
+    "output": {
+      "value": {
+        "message": "Hello, Ada!"
+      },
+      "function": "greet",
+      "language": "Python",
+      "code": "def greet(name):\n    return {\"message\": f\"Hello, {name}!\"}"
+    },
+    "durationMs": 124,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796580118,
+    "steps": [
+      {
+        "title": "Greeter",
+        "type": "Tool",
+        "output": {
+          "value": {
+            "message": "Hello, Ada!"
+          },
+          "function": "greet",
+          "language": "Python",
+          "code": "def greet(name):\n    return {\"message\": f\"Hello, {name}!\"}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "c6dc12d2-2446-4416-aada-d56f38d58e99",
+    "flowId": "92202ed6-3407-4a05-b609-ebe59024d89f",
+    "flowName": "test 4",
+    "status": "Succeeded",
+    "input": "{\n  \"name\": \"Ada\"\n}",
+    "output": {
+      "value": "Hello, Ada!",
+      "function": "my_function",
+      "language": "Python",
+      "code": "def my_function(name):\n    return f\"Hello, {name}!\""
+    },
+    "durationMs": 123,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796580282,
+    "steps": [
+      {
+        "title": "Calculator",
+        "type": "Tool",
+        "output": {
+          "value": "Hello, Ada!",
+          "function": "my_function",
+          "language": "Python",
+          "code": "def my_function(name):\n    return f\"Hello, {name}!\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "4ae555e0-4621-4bd3-afa3-b6aebc936bdb",
+    "flowId": "14fc6474-3c1e-402a-9dde-a5d6662dfa53",
+    "flowName": "Custom Greeting Tool",
+    "status": "Succeeded",
+    "input": "{\n  \"name\": \"Ada\"\n",
+    "output": {
+      "value": {
+        "message": "Hello, {\n  \"name\": \"Ada\"\n!"
+      },
+      "function": "greet",
+      "language": "Python",
+      "code": "def greet(name):\n    return {\"message\": f\"Hello, {name}!\"}"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796580339,
+    "steps": [
+      {
+        "title": "Greeter",
+        "type": "Tool",
+        "output": {
+          "value": {
+            "message": "Hello, {\n  \"name\": \"Ada\"\n!"
+          },
+          "function": "greet",
+          "language": "Python",
+          "code": "def greet(name):\n    return {\"message\": f\"Hello, {name}!\"}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "28716630-0069-42fe-a8cd-0c1683612985",
+    "flowId": "14fc6474-3c1e-402a-9dde-a5d6662dfa53",
+    "flowName": "Custom Greeting Tool",
+    "status": "Succeeded",
+    "input": "{\n  \"name\": \"Ada\"\n}",
+    "output": {
+      "value": {
+        "message": "Hello, Ada!"
+      },
+      "function": "greet",
+      "language": "Python",
+      "code": "def greet(name):\n    return {\"message\": f\"Hello, {name}!\"}"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796580415,
+    "steps": [
+      {
+        "title": "Greeter",
+        "type": "Tool",
+        "output": {
+          "value": {
+            "message": "Hello, Ada!"
+          },
+          "function": "greet",
+          "language": "Python",
+          "code": "def greet(name):\n    return {\"message\": f\"Hello, {name}!\"}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "864842f5-9078-4bcc-898b-0f3735d0cb00",
+    "flowId": "14fc6474-3c1e-402a-9dde-a5d6662dfa53",
+    "flowName": "Custom Greeting Tool",
+    "status": "Succeeded",
+    "input": "{\n  \"name\": \"Grace\"\n}",
+    "output": {
+      "value": {
+        "message": "Hello, Grace!"
+      },
+      "function": "greet",
+      "language": "Python",
+      "code": "def greet(name):\n    return {\"message\": f\"Hello, {name}!\"}"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796580416,
+    "steps": [
+      {
+        "title": "Greeter",
+        "type": "Tool",
+        "output": {
+          "value": {
+            "message": "Hello, Grace!"
+          },
+          "function": "greet",
+          "language": "Python",
+          "code": "def greet(name):\n    return {\"message\": f\"Hello, {name}!\"}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "c2b31def-f022-4ee6-a525-e0cb84db6471",
+    "flowId": "14fc6474-3c1e-402a-9dde-a5d6662dfa53",
+    "flowName": "Custom Greeting Tool",
+    "status": "Succeeded",
+    "input": "{\n  \"name\": \"Grace\"\n",
+    "output": {
+      "value": {
+        "message": "Hello, {\n  \"name\": \"Grace\"\n!"
+      },
+      "function": "greet",
+      "language": "Python",
+      "code": "def greet(name):\n    return {\"message\": f\"Hello, {name}!\"}"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796580449,
+    "steps": [
+      {
+        "title": "Greeter",
+        "type": "Tool",
+        "output": {
+          "value": {
+            "message": "Hello, {\n  \"name\": \"Grace\"\n!"
+          },
+          "function": "greet",
+          "language": "Python",
+          "code": "def greet(name):\n    return {\"message\": f\"Hello, {name}!\"}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "c88a7bee-fffe-4675-b155-d91aa6e3eec2",
+    "flowId": "14fc6474-3c1e-402a-9dde-a5d6662dfa53",
+    "flowName": "Custom Greeting Tool",
+    "status": "Succeeded",
+    "input": "{\n  \"name\": \"Grac\"\n}",
+    "output": {
+      "value": {
+        "message": "Hello, Grac!"
+      },
+      "function": "greet",
+      "language": "Python",
+      "code": "def greet(name):\n    return {\"message\": f\"Hello, {name}!\"}"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796580455,
+    "steps": [
+      {
+        "title": "Greeter",
+        "type": "Tool",
+        "output": {
+          "value": {
+            "message": "Hello, Grac!"
+          },
+          "function": "greet",
+          "language": "Python",
+          "code": "def greet(name):\n    return {\"message\": f\"Hello, {name}!\"}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "227e2f33-e141-4e9e-bb10-1b99beeb91f0",
+    "flowId": "eea92808-a5fd-4212-91bc-219b55fb27a4",
+    "flowName": "test1shivi",
+    "status": "Succeeded",
+    "input": "{\n  \"name\": \"Ada\"\n}",
+    "output": {
+      "value": "Hello, Ada!",
+      "function": "my_function",
+      "language": "Python",
+      "code": "def my_function(name):\n    return f\"Hello, {name}!\""
+    },
+    "durationMs": 127,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796633888,
+    "steps": [
+      {
+        "title": "first tool",
+        "type": "Tool",
+        "output": {
+          "value": "Hello, Ada!",
+          "function": "my_function",
+          "language": "Python",
+          "code": "def my_function(name):\n    return f\"Hello, {name}!\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "c0de0d93-45f4-4f35-8ac8-9102607d2ccb",
+    "flowId": "28fc1264-f4e8-4c2a-ba7c-57fb65717392",
+    "flowName": "Calculator flow",
+    "status": "Succeeded",
+    "input": "10",
+    "output": {
+      "value": false,
+      "function": "is_palindrome_number",
+      "language": "Python",
+      "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796760568,
+    "steps": [
+      {
+        "title": "Calculator",
+        "type": "Tool",
+        "output": {
+          "value": false,
+          "function": "is_palindrome_number",
+          "language": "Python",
+          "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+        }
+      }
+    ]
+  },
+  {
+    "id": "2d74ec42-edbe-40d8-95b1-60722e4e5e24",
+    "flowId": "28fc1264-f4e8-4c2a-ba7c-57fb65717392",
+    "flowName": "Calculator flow",
+    "status": "Succeeded",
+    "input": "100",
+    "output": {
+      "value": false,
+      "function": "is_palindrome_number",
+      "language": "Python",
+      "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796760577,
+    "steps": [
+      {
+        "title": "Calculator",
+        "type": "Tool",
+        "output": {
+          "value": false,
+          "function": "is_palindrome_number",
+          "language": "Python",
+          "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+        }
+      }
+    ]
+  },
+  {
+    "id": "298dcc99-ec58-41a8-94ca-995a09ab3d73",
+    "flowId": "28fc1264-f4e8-4c2a-ba7c-57fb65717392",
+    "flowName": "Calculator flow",
+    "status": "Succeeded",
+    "input": "101",
+    "output": {
+      "value": true,
+      "function": "is_palindrome_number",
+      "language": "Python",
+      "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796760580,
+    "steps": [
+      {
+        "title": "Calculator",
+        "type": "Tool",
+        "output": {
+          "value": true,
+          "function": "is_palindrome_number",
+          "language": "Python",
+          "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+        }
+      }
+    ]
+  },
+  {
+    "id": "c9f2e578-8e08-4acd-9da6-b27b4a6aea90",
+    "flowId": "28fc1264-f4e8-4c2a-ba7c-57fb65717392",
+    "flowName": "Calculator flow",
+    "status": "Succeeded",
+    "input": "0",
+    "output": {
+      "value": true,
+      "function": "is_palindrome_number",
+      "language": "Python",
+      "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796760583,
+    "steps": [
+      {
+        "title": "Calculator",
+        "type": "Tool",
+        "output": {
+          "value": true,
+          "function": "is_palindrome_number",
+          "language": "Python",
+          "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+        }
+      }
+    ]
+  },
+  {
+    "id": "b8c073d6-aa1d-4783-8272-6344f8464691",
+    "flowId": "28fc1264-f4e8-4c2a-ba7c-57fb65717392",
+    "flowName": "Calculator flow",
+    "status": "Succeeded",
+    "input": "1000111",
+    "output": {
+      "value": false,
+      "function": "is_palindrome_number",
+      "language": "Python",
+      "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796760595,
+    "steps": [
+      {
+        "title": "Calculator",
+        "type": "Tool",
+        "output": {
+          "value": false,
+          "function": "is_palindrome_number",
+          "language": "Python",
+          "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+        }
+      }
+    ]
+  },
+  {
+    "id": "8cbc2c21-234d-4cb3-8fb2-5dbfb6bddd47",
+    "flowId": "28fc1264-f4e8-4c2a-ba7c-57fb65717392",
+    "flowName": "Calculator flow",
+    "status": "Succeeded",
+    "input": "n=101",
+    "output": {
+      "value": true,
+      "function": "is_palindrome_number",
+      "language": "Python",
+      "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796760626,
+    "steps": [
+      {
+        "title": "Calculator",
+        "type": "Tool",
+        "output": {
+          "value": true,
+          "function": "is_palindrome_number",
+          "language": "Python",
+          "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+        }
+      }
+    ]
+  },
+  {
+    "id": "1162998d-c8d5-4002-80c6-c6a01c50e0c2",
+    "flowId": "28fc1264-f4e8-4c2a-ba7c-57fb65717392",
+    "flowName": "Calculator flow",
+    "status": "Succeeded",
+    "input": "010",
+    "output": {
+      "value": false,
+      "function": "is_palindrome_number",
+      "language": "Python",
+      "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796760809,
+    "steps": [
+      {
+        "title": "Calculator",
+        "type": "Tool",
+        "output": {
+          "value": false,
+          "function": "is_palindrome_number",
+          "language": "Python",
+          "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+        }
+      }
+    ]
+  },
+  {
+    "id": "60b21ea8-2b90-4358-9399-bbf88fb4c1d1",
+    "flowId": "28fc1264-f4e8-4c2a-ba7c-57fb65717392",
+    "flowName": "Calculator flow",
+    "status": "Succeeded",
+    "input": "101",
+    "output": {
+      "value": true,
+      "function": "is_palindrome_number",
+      "language": "Python",
+      "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796760822,
+    "steps": [
+      {
+        "title": "Calculator",
+        "type": "Tool",
+        "output": {
+          "value": true,
+          "function": "is_palindrome_number",
+          "language": "Python",
+          "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+        }
+      }
+    ]
+  },
+  {
+    "id": "4ca2d523-ae2f-4bd1-bedb-c224ebb86cb2",
+    "flowId": "28fc1264-f4e8-4c2a-ba7c-57fb65717392",
+    "flowName": "Calculator flow",
+    "status": "Succeeded",
+    "input": "0101",
+    "output": {
+      "value": true,
+      "function": "is_palindrome_number",
+      "language": "Python",
+      "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796760826,
+    "steps": [
+      {
+        "title": "Calculator",
+        "type": "Tool",
+        "output": {
+          "value": true,
+          "function": "is_palindrome_number",
+          "language": "Python",
+          "code": "def is_palindrome_number(n: int) -> bool:\n    if n < 0:\n        return False\n    s = str(n)\n    return s == s[::-1]"
+        }
+      }
+    ]
+  },
+  {
+    "id": "0b1823cf-30ba-4a91-94b0-19485e97f572",
+    "flowId": "380a26c9-1aca-4ec3-9c4e-8a7c22810ef6",
+    "flowName": "complete test 1",
+    "status": "Succeeded",
+    "input": "010",
+    "output": {
+      "value": {
+        "can_order": false,
+        "message": "You are not old enough to order alcohol."
+      },
+      "function": "can_order_alcohol",
+      "language": "Python",
+      "code": "def can_order_alcohol(age):\n    if not isinstance(age, (int, float)):\n        raise ValueError(\"Age must be a number\")\n    if age < 0:\n        raise ValueError(\"Age cannot be negative\")\n    can_order = age >= 18\n    message = \"You are allowed to order alcohol.\" if can_order else \"You are not old enough to order alcohol.\"\n    return {\"can_order\": can_order, \"message\": message}"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796761133,
+    "steps": [
+      {
+        "title": "actual ai",
+        "type": "Tool",
+        "output": {
+          "value": {
+            "can_order": false,
+            "message": "You are not old enough to order alcohol."
+          },
+          "function": "can_order_alcohol",
+          "language": "Python",
+          "code": "def can_order_alcohol(age):\n    if not isinstance(age, (int, float)):\n        raise ValueError(\"Age must be a number\")\n    if age < 0:\n        raise ValueError(\"Age cannot be negative\")\n    can_order = age >= 18\n    message = \"You are allowed to order alcohol.\" if can_order else \"You are not old enough to order alcohol.\"\n    return {\"can_order\": can_order, \"message\": message}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fc8d6840-7063-4e2f-b233-dcb9e1b3220c",
+    "flowId": "380a26c9-1aca-4ec3-9c4e-8a7c22810ef6",
+    "flowName": "complete test 1",
+    "status": "Succeeded",
+    "input": "0100",
+    "output": {
+      "value": {
+        "can_order": true,
+        "message": "You are allowed to order alcohol."
+      },
+      "function": "can_order_alcohol",
+      "language": "Python",
+      "code": "def can_order_alcohol(age):\n    if not isinstance(age, (int, float)):\n        raise ValueError(\"Age must be a number\")\n    if age < 0:\n        raise ValueError(\"Age cannot be negative\")\n    can_order = age >= 18\n    message = \"You are allowed to order alcohol.\" if can_order else \"You are not old enough to order alcohol.\"\n    return {\"can_order\": can_order, \"message\": message}"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796761143,
+    "steps": [
+      {
+        "title": "actual ai",
+        "type": "Tool",
+        "output": {
+          "value": {
+            "can_order": true,
+            "message": "You are allowed to order alcohol."
+          },
+          "function": "can_order_alcohol",
+          "language": "Python",
+          "code": "def can_order_alcohol(age):\n    if not isinstance(age, (int, float)):\n        raise ValueError(\"Age must be a number\")\n    if age < 0:\n        raise ValueError(\"Age cannot be negative\")\n    can_order = age >= 18\n    message = \"You are allowed to order alcohol.\" if can_order else \"You are not old enough to order alcohol.\"\n    return {\"can_order\": can_order, \"message\": message}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "c91a190b-8ff4-4985-b01e-ca50017d0b4e",
+    "flowId": "380a26c9-1aca-4ec3-9c4e-8a7c22810ef6",
+    "flowName": "complete test 1",
+    "status": "Succeeded",
+    "input": "1",
+    "output": {
+      "value": {
+        "can_order": false,
+        "message": "You are not old enough to order alcohol."
+      },
+      "function": "can_order_alcohol",
+      "language": "Python",
+      "code": "def can_order_alcohol(age):\n    if not isinstance(age, (int, float)):\n        raise ValueError(\"Age must be a number\")\n    if age < 0:\n        raise ValueError(\"Age cannot be negative\")\n    can_order = age >= 18\n    message = \"You are allowed to order alcohol.\" if can_order else \"You are not old enough to order alcohol.\"\n    return {\"can_order\": can_order, \"message\": message}"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796761146,
+    "steps": [
+      {
+        "title": "actual ai",
+        "type": "Tool",
+        "output": {
+          "value": {
+            "can_order": false,
+            "message": "You are not old enough to order alcohol."
+          },
+          "function": "can_order_alcohol",
+          "language": "Python",
+          "code": "def can_order_alcohol(age):\n    if not isinstance(age, (int, float)):\n        raise ValueError(\"Age must be a number\")\n    if age < 0:\n        raise ValueError(\"Age cannot be negative\")\n    can_order = age >= 18\n    message = \"You are allowed to order alcohol.\" if can_order else \"You are not old enough to order alcohol.\"\n    return {\"can_order\": can_order, \"message\": message}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "76beaafb-a9c6-4bdc-b0d1-72f1a09d6e8a",
+    "flowId": "b2f81b6d-9311-4e78-a32d-7c8904ece8fc",
+    "flowName": "complete test 2",
+    "status": "Succeeded",
+    "input": "1 i am aditya",
+    "output": {
+      "value": {
+        "vowels": 5,
+        "consonants": 4,
+        "numbers": 1,
+        "special_characters": 0,
+        "whitespace": 3,
+        "total_length": 13
+      },
+      "function": "analyze_string",
+      "language": "Python",
+      "code": "def analyze_string(text):\n    vowels = \"aeiouAEIOU\"\n    vowel_count = sum(1 for char in text if char in vowels)\n    consonant_count = sum(1 for char in text if char.isalpha() and char not in vowels)\n    number_count = sum(1 for char in text if char.isdigit())\n    special_count = sum(1 for char in text if not char.isalnum() and not char.isspace())\n    whitespace_count = sum(1 for char in text if char.isspace())\n    return {\n        \"vowels\": vowel_count,\n        \"consonants\": consonant_count,\n        \"numbers\": number_count,\n        \"special_characters\": special_count,\n        \"whitespace\": whitespace_count,\n        \"total_length\": len(text)\n    }"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796761286,
+    "steps": [
+      {
+        "title": "test 2 ",
+        "type": "Tool",
+        "output": {
+          "value": {
+            "vowels": 5,
+            "consonants": 4,
+            "numbers": 1,
+            "special_characters": 0,
+            "whitespace": 3,
+            "total_length": 13
+          },
+          "function": "analyze_string",
+          "language": "Python",
+          "code": "def analyze_string(text):\n    vowels = \"aeiouAEIOU\"\n    vowel_count = sum(1 for char in text if char in vowels)\n    consonant_count = sum(1 for char in text if char.isalpha() and char not in vowels)\n    number_count = sum(1 for char in text if char.isdigit())\n    special_count = sum(1 for char in text if not char.isalnum() and not char.isspace())\n    whitespace_count = sum(1 for char in text if char.isspace())\n    return {\n        \"vowels\": vowel_count,\n        \"consonants\": consonant_count,\n        \"numbers\": number_count,\n        \"special_characters\": special_count,\n        \"whitespace\": whitespace_count,\n        \"total_length\": len(text)\n    }"
+        }
+      }
+    ]
+  },
+  {
+    "id": "83274b15-d3ad-4532-b007-9c7e55cc91c5",
+    "flowId": "b2f81b6d-9311-4e78-a32d-7c8904ece8fc",
+    "flowName": "complete test 2",
+    "status": "Succeeded",
+    "input": "1 i am aditya",
+    "output": {
+      "value": {
+        "vowels": 5,
+        "consonants": 4,
+        "numbers": 1,
+        "special_characters": 0,
+        "whitespace": 3,
+        "total_length": 13
+      },
+      "function": "analyze_string",
+      "language": "Python",
+      "code": "def analyze_string(text):\n    vowels = \"aeiouAEIOU\"\n    vowel_count = sum(1 for char in text if char in vowels)\n    consonant_count = sum(1 for char in text if char.isalpha() and char not in vowels)\n    number_count = sum(1 for char in text if char.isdigit())\n    special_count = sum(1 for char in text if not char.isalnum() and not char.isspace())\n    whitespace_count = sum(1 for char in text if char.isspace())\n    return {\n        \"vowels\": vowel_count,\n        \"consonants\": consonant_count,\n        \"numbers\": number_count,\n        \"special_characters\": special_count,\n        \"whitespace\": whitespace_count,\n        \"total_length\": len(text)\n    }"
+    },
+    "durationMs": 120,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796761315,
+    "steps": [
+      {
+        "title": "unique",
+        "type": "Tool",
+        "output": {
+          "value": {
+            "vowels": 5,
+            "consonants": 4,
+            "numbers": 1,
+            "special_characters": 0,
+            "whitespace": 3,
+            "total_length": 13
+          },
+          "function": "analyze_string",
+          "language": "Python",
+          "code": "def analyze_string(text):\n    vowels = \"aeiouAEIOU\"\n    vowel_count = sum(1 for char in text if char in vowels)\n    consonant_count = sum(1 for char in text if char.isalpha() and char not in vowels)\n    number_count = sum(1 for char in text if char.isdigit())\n    special_count = sum(1 for char in text if not char.isalnum() and not char.isspace())\n    whitespace_count = sum(1 for char in text if char.isspace())\n    return {\n        \"vowels\": vowel_count,\n        \"consonants\": consonant_count,\n        \"numbers\": number_count,\n        \"special_characters\": special_count,\n        \"whitespace\": whitespace_count,\n        \"total_length\": len(text)\n    }"
+        }
+      }
+    ]
+  },
+  {
+    "id": "673c0c31-ff02-4c47-8eeb-f66400245705",
+    "flowId": "b2f81b6d-9311-4e78-a32d-7c8904ece8fc",
+    "flowName": "complete test 2",
+    "status": "Succeeded",
+    "input": "Ada",
+    "output": {
+      "value": {
+        "vowels": 2,
+        "consonants": 1,
+        "numbers": 0,
+        "special_characters": 0,
+        "whitespace": 0,
+        "total_length": 3
+      },
+      "function": "analyze_string",
+      "language": "Python",
+      "code": "def analyze_string(text):\n    vowels = \"aeiouAEIOU\"\n    vowel_count = sum(1 for char in text if char in vowels)\n    consonant_count = sum(1 for char in text if char.isalpha() and char not in vowels)\n    number_count = sum(1 for char in text if char.isdigit())\n    special_count = sum(1 for char in text if not char.isalnum() and not char.isspace())\n    whitespace_count = sum(1 for char in text if char.isspace())\n    return {\n        \"vowels\": vowel_count,\n        \"consonants\": consonant_count,\n        \"numbers\": number_count,\n        \"special_characters\": special_count,\n        \"whitespace\": whitespace_count,\n        \"total_length\": len(text)\n    }"
+    },
+    "durationMs": 126,
+    "duration": "0.1s",
+    "cost": "$0.000",
+    "time": "Just now",
+    "createdAt": 1796799944,
+    "steps": [
+      {
+        "title": "unique",
+        "type": "Tool",
+        "output": {
+          "value": {
+            "vowels": 2,
+            "consonants": 1,
+            "numbers": 0,
+            "special_characters": 0,
+            "whitespace": 0,
+            "total_length": 3
+          },
+          "function": "analyze_string",
+          "language": "Python",
+          "code": "def analyze_string(text):\n    vowels = \"aeiouAEIOU\"\n    vowel_count = sum(1 for char in text if char in vowels)\n    consonant_count = sum(1 for char in text if char.isalpha() and char not in vowels)\n    number_count = sum(1 for char in text if char.isdigit())\n    special_count = sum(1 for char in text if not char.isalnum() and not char.isspace())\n    whitespace_count = sum(1 for char in text if char.isspace())\n    return {\n        \"vowels\": vowel_count,\n        \"consonants\": consonant_count,\n        \"numbers\": number_count,\n        \"special_characters\": special_count,\n        \"whitespace\": whitespace_count,\n        \"total_length\": len(text)\n    }"
+        }
+      }
+    ]
+  }
+]
